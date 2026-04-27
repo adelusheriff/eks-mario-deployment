@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mario-deployment
+  labels:
+    app: mario
+    version: v1
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: mario
+      version: v1
+
+  template:
+    metadata:
+      labels:
+        app: mario
+        version: v1
+
+    spec:
+      containers:
+        - name: mario-container
+          image: sevenajay/mario:latest
+          imagePullPolicy: Always
+
+          ports:
+            - name: http
+              containerPort: 80
+
+          env:
+            - name: NODE_ENV
+              value: "production"
